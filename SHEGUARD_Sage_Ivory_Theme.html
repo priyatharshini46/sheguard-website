@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SHEGUARD</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Poppins:wght@400;500;600&display=swap">
+<style>
+:root{--pink:#ff2bd6;--vio:#8a3dff;--tx:#f6ecff;--mu:#bba6df;--gl:rgba(255,255,255,.08);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:Poppins,"Segoe UI",system-ui,sans-serif;color:var(--tx);max-width:480px;margin:auto;padding-bottom:100px;min-height:100vh}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 40% at 20% 8%,rgba(138,61,255,.6),transparent),radial-gradient(50% 40% at 90% 28%,rgba(255,43,214,.38),transparent),radial-gradient(70% 50% at 50% 100%,rgba(80,25,170,.75),transparent),#0d0121;animation:dr 12s ease-in-out infinite alternate}
+@keyframes dr{to{filter:hue-rotate(25deg) brightness(1.18);transform:scale(1.08)}}
+header{text-align:center;padding:16px 12px 4px}
+h1{margin:2px 0 0;font:900 27px Orbitron,sans-serif;letter-spacing:6px;background:linear-gradient(90deg,#d6b6ff,var(--pink),#d6b6ff);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 5s linear infinite;filter:drop-shadow(0 0 8px rgba(255,43,214,.6))}
+@keyframes sh{to{background-position:200%}}
+.tag{font-size:11.5px;color:var(--mu);letter-spacing:1.5px}
+.view{display:none;padding:8px 16px}.view.on{display:block;animation:fi .35s}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}}
+.btn{background:var(--gl);border:1.5px solid var(--vio);color:var(--tx);border-radius:14px;padding:12px;font:500 14.5px Poppins,sans-serif;backdrop-filter:blur(8px);box-shadow:0 0 12px rgba(138,61,255,.45);cursor:pointer;transition:.2s;width:100%;margin:5px 0}
+.btn:hover,.btn:active{border-color:var(--pink);box-shadow:0 0 20px var(--pink);transform:translateY(-1px)}
+.btn.sm{width:auto;padding:8px 12px;font-size:13px}.btn.red{border-color:#ff3860;box-shadow:0 0 14px rgba(255,56,96,.6)}
+.btn.on{background:linear-gradient(135deg,var(--vio),var(--pink));border-color:#fff}
+.card{background:rgba(22,6,50,.88);border:1px solid transparent;background:linear-gradient(rgba(22,6,50,.9),rgba(22,6,50,.9)) padding-box,linear-gradient(135deg,var(--vio),var(--pink)) border-box;border-radius:20px;padding:14px;margin:12px 0;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.card h3{margin:0 0 8px;font-size:15px;color:#e6d0ff}
+.sosw{position:relative;width:200px;height:200px;margin:20px auto 10px}
+.sosw i{position:absolute;inset:0;border-radius:50%;border:2px solid var(--pink);animation:rp 2.4s infinite;opacity:0}.sosw i:nth-child(2){animation-delay:1.2s}
+@keyframes rp{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.65);opacity:0}}
+#sos{position:relative;width:200px;height:200px;border-radius:50%;border:3px solid #ffd0f6;background:radial-gradient(circle at 35% 30%,#ff7ae8,#c010a0 60%,#6a0a8c);color:#fff;font:900 44px Orbitron,sans-serif;letter-spacing:3px;animation:pu 2s infinite;cursor:pointer}
+@keyframes pu{0%,100%{box-shadow:0 0 28px var(--pink),0 0 60px rgba(138,61,255,.6)}50%{box-shadow:0 0 55px var(--pink),0 0 120px rgba(138,61,255,.95)}}
+input,select,textarea{width:100%;background:rgba(0,0,0,.4);border:1px solid var(--vio);border-radius:10px;color:var(--tx);padding:10px;margin:4px 0;font:15px Poppins,sans-serif}
+label{font-size:13px;color:var(--mu);display:block}label input[type=checkbox]{width:auto;margin-right:6px}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+small,.mu{color:var(--mu);font-size:12.5px}
+.st{font-size:13px;margin:5px 0;padding:6px 9px;border-left:3px solid var(--pink);background:rgba(0,0,0,.3);border-radius:0 8px 8px 0}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.sg .btn{margin:0;padding:10px 4px;font-size:12px}
+nav{position:fixed;bottom:calc(8px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:calc(100% - 20px);max-width:460px;display:flex;background:rgba(20,4,45,.85);backdrop-filter:blur(14px);border:1px solid var(--vio);border-radius:20px;box-shadow:0 0 22px rgba(138,61,255,.5);z-index:5}
+nav button{flex:1;background:none;border:0;color:var(--mu);padding:8px 0;font:9.5px Poppins,sans-serif;cursor:pointer}
+nav button.on{color:var(--pink);text-shadow:0 0 10px var(--pink)}nav span{display:block;font-size:20px}
+#call{display:none;position:fixed;inset:0;z-index:9;background:radial-gradient(120% 80% at 50% 0,#1f3042,#080d14 70%);color:#fff;font-family:Roboto,"Segoe UI",system-ui,sans-serif;text-align:center}
+#call .sb{display:flex;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top,0px)) 18px 0;font-size:13px;opacity:.85}
+#call .who{margin-top:9vh}#call .lbl{font-size:14px;opacity:.75;min-height:18px}
+#call h2{font-size:34px;font-weight:400;margin:6px 0 4px}#call .num{font-size:15px;opacity:.7;min-height:20px}
+#call .av{width:120px;height:120px;border-radius:50%;margin:26px auto 14px;background:#5b6b86;font-size:54px;line-height:120px;animation:rg 1.6s infinite}
+@keyframes rg{0%{box-shadow:0 0 0 0 rgba(255,255,255,.3)}70%,100%{box-shadow:0 0 0 30px rgba(255,255,255,0)}}
+#call.in .av{animation:none}
+#call .oc{display:none;margin-top:30px;font-size:12px;opacity:.9}
+#call .oc button{background:rgba(255,255,255,.14);border:0;color:#fff;width:70px;height:70px;border-radius:50%;font-size:24px;cursor:pointer}
+#call .acts{position:absolute;bottom:calc(11vh + env(safe-area-inset-bottom,0px));left:0;right:0;display:flex;justify-content:space-around}
+#call .acts div{display:flex;flex-direction:column;align-items:center;font-size:13px;gap:8px}
+#call .acts button{width:70px;height:70px;border-radius:50%;border:0;font-size:28px;color:#fff;cursor:pointer}
+#cAns{animation:sw 1.1s infinite}@keyframes sw{50%{transform:translateY(-10px)}}
+#call .sim{position:absolute;bottom:calc(3vh + env(safe-area-inset-bottom,0px));left:0;right:0;font-size:10px;opacity:.28}
+#shk{display:none;position:fixed;inset:0;z-index:10;background:rgba(80,0,40,.94);text-align:center;padding:25vh 20px}
+.li{border-bottom:1px solid rgba(255,255,255,.08);padding:6px 0;font-size:14px}
+.msgs{max-height:44vh;overflow-y:auto;padding:2px}.m{padding:9px 12px;border-radius:14px;margin:6px 0;font-size:14px;white-space:pre-wrap;line-height:1.45}.m.u{background:linear-gradient(135deg,var(--vio),var(--pink));margin-left:18%}.m.a{background:rgba(255,255,255,.1);margin-right:8%}
+.ch{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.ch button{background:var(--gl);border:1px solid var(--vio);color:var(--tx);border-radius:16px;padding:6px 10px;font-size:12px;cursor:pointer}
+.nr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:13.5px}.nr .btn{width:auto;margin:0;padding:8px 14px}
+
+/* SHEGUARD — refreshed premium sage & ivory theme */
+:root{
+  --pink:#16866f;
+  --vio:#236b5b;
+  --tx:#18342f;
+  --mu:#627a72;
+  --gl:rgba(255,255,255,.82);
+  color-scheme:light;
+}
+html,body{background:#f4f7f2}
+body{
+  max-width:520px;
+  color:var(--tx);
+  background:transparent;
+  padding:0 0 112px;
+}
+.bg{
+  background:
+    radial-gradient(ellipse at 8% 4%,rgba(190,220,197,.75),transparent 38%),
+    radial-gradient(ellipse at 95% 22%,rgba(205,229,219,.8),transparent 36%),
+    linear-gradient(180deg,#f7f9f4 0%,#edf4ee 100%);
+  animation:none;
+}
+header{padding:22px 14px 12px}
+header svg{filter:drop-shadow(0 5px 9px rgba(35,107,91,.15))}
+h1{
+  font-family:Poppins,"Segoe UI",sans-serif;
+  font-weight:700;
+  font-size:28px;
+  letter-spacing:4px;
+  background:none;
+  color:#1e6656;
+  -webkit-text-fill-color:#1e6656;
+  animation:none;
+  filter:none;
+}
+.tag{color:#71877d;letter-spacing:1px;font-size:11px}
+.view{padding:10px 17px}
+.view.on{animation:fi .25s ease-out}
+.card{
+  background:#ffffff;
+  border:1px solid #dce8df;
+  border-radius:18px;
+  padding:16px;
+  margin:13px 0;
+  box-shadow:0 7px 22px rgba(36,73,57,.07);
+}
+.card h3{color:#245f50;font-size:15px;font-weight:600}
+.btn{
+  background:#edf5ef;
+  border:1px solid #c8ddd0;
+  color:#24594c;
+  border-radius:12px;
+  padding:12px;
+  font-weight:600;
+  box-shadow:0 3px 9px rgba(35,107,91,.07);
+  backdrop-filter:blur(8px);
+}
+.btn:hover,.btn:active{
+  background:#dceee2;
+  border-color:#75aa91;
+  box-shadow:0 5px 14px rgba(35,107,91,.14);
+  transform:translateY(-1px);
+}
+.btn.on{background:#236b5b;color:#fff;border-color:#236b5b}
+.btn.red{
+  background:#fff1ef;
+  color:#b42332;
+  border-color:#efb8b5;
+  box-shadow:0 3px 10px rgba(180,35,50,.08);
+}
+.btn.red:hover,.btn.red:active{background:#ffe3df;border-color:#d77b76;box-shadow:0 5px 14px rgba(180,35,50,.14)}
+.sosw i{border-color:#e0444d}
+#sos{
+  background:radial-gradient(circle at 35% 28%,#ff8585,#e0444d 62%,#b92739);
+  border:4px solid #fff;
+  box-shadow:0 8px 24px rgba(210,55,65,.24);
+  animation:puGreen 2.2s infinite;
+}
+@keyframes puGreen{
+  0%,100%{box-shadow:0 0 0 7px rgba(224,68,77,.10),0 8px 24px rgba(210,55,65,.22)}
+  50%{box-shadow:0 0 0 15px rgba(224,68,77,.07),0 10px 30px rgba(210,55,65,.28)}
+}
+input,select,textarea{
+  background:#f8fbf8;
+  border:1px solid #cbded1;
+  color:#18342f;
+  border-radius:10px;
+}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(35,107,91,.18);border-color:#4c927c}
+label{color:#61776e}
+small,.mu{color:#71877d}
+.st{border-left-color:#3c9279;background:#f0f6f1;color:#315d50}
+.sg{gap:8px}
+nav{
+  background:rgba(255,255,255,.94);
+  border:1px solid #d5e3d9;
+  box-shadow:0 8px 28px rgba(31,73,55,.14);
+  backdrop-filter:blur(16px);
+}
+nav button{color:#71877d;font-weight:500}
+nav button.on{color:#16866f;text-shadow:none;font-weight:700}
+.m.u{background:#dcefe4;color:#174b3d}
+.m.a{background:#f0f4f0;color:#24443a}
+.ch button{background:#f4f8f4;border-color:#cbded1;color:#315d50}
+.nr{border-bottom-color:#e5eee7}
+#shk{background:rgba(125,25,35,.94)}
+#call{background:radial-gradient(120% 80% at 50% 0,#304b55,#101b20 70%)}
+#toast{background:#245f50!important;border-color:#8dbda5!important}
+a{color:#16866f}
+@media(min-width:700px){
+  body{margin:0 auto;max-width:560px}
+}
+
+</style></head><body><div class="bg"></div>
+<header><svg width="54" height="54" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d6b6ff"/><stop offset="1" stop-color="#ff2bd6"/></linearGradient></defs><path d="M32 4 56 13v18c0 15-10 25-24 29C18 56 8 46 8 31V13z" fill="rgba(138,61,255,.25)" stroke="url(#g)" stroke-width="3"/><path d="M38 22c-2-3-12-3-12 3 0 7 12 4 12 11 0 6-11 6-13 1" fill="none" stroke="url(#g)" stroke-width="4" stroke-linecap="round"/></svg>
+<h1>SHEGUARD</h1><div class="tag">Be Safe • Stay Alert • Live Fearless</div></header>
+
+<section class="view on" id="v-home">
+ <div id="ban" class="card" style="display:none"><div id="banT"></div><button class="btn" id="banGo">📍 Send my location to primary contact</button></div>
+ <div class="sosw"><i></i><i></i><button id="sos" aria-label="Emergency SOS">SOS</button></div>
+ <div class="row"><button class="btn red" id="qPol">🚓 Call police</button><button class="btn red" id="qPri">📞 Call primary</button></div>
+ <div class="row"><button class="btn red" id="qAmb">🚑 Ambulance 108</button><button class="btn" id="qHos">🏥 Nearby hospitals</button></div>
+ <div id="sosPanel" class="card" style="display:none"><h3>🚨 SOS alert active</h3><div id="sosSt"></div>
+  <div id="esc" class="card" style="display:none;margin:8px 0"><b>Did your primary contact answer?</b><br>Police will be called in <b id="escT">20</b> s if you don’t stop this.
+   <div class="row"><button class="btn sm" id="escOk">They answered</button><button class="btn sm red" id="escNow">Call police now</button></div></div>
+  <input id="manLoc" placeholder="GPS not working? Type where you are (landmark)"><button class="btn" id="bSms">💬 Send SMS (location) to all contacts</button><button class="btn" id="bWa">🟢 Send on WhatsApp (primary contact)</button><button class="btn" id="bCopy">📋 Copy message with location</button>
+  <button class="btn" id="bShare">Share via other apps</button>
+  <label><input type="checkbox" id="live"> I consent to live location updates while this alert is active</label>
+  <button class="btn" id="bCancel">Cancel alert</button></div>
+ <div class="card"><h3>🔊 Sound alerts (offline)</h3><div class="sg" id="sirG"></div>
+  <label style="margin-top:8px">Volume <input type="range" id="vol" min="0" max="1" step=".05" value=".9"></label>
+  <div class="row"><label><input type="checkbox" id="rep">Repeat until stopped</label><button class="btn sm red" id="sirOff">■ Stop</button></div>
+  <small>Generated on your device, no internet needed. Raise phone volume too. Works while this page is open.</small></div>
+ <div class="card"><h3>📍 Current location</h3><div id="loc" class="mu">Not requested yet.</div><small id="perm"></small><br><small id="gps"></small>
+  <button class="btn" id="bLoc">Get current location</button></div>
+</section>
+
+<section class="view" id="v-con">
+ <div class="card"><h3>Your profile</h3><label>Name</label><input id="pn" placeholder="Your name"><label>Emergency message</label><textarea id="pm" rows="2"></textarea><button class="btn" id="pSave">Save profile</button></div>
+ <div class="card"><h3>Emergency settings</h3><label>Police number (India: 112 or 100)</label><input id="pl" inputmode="tel">
+  <label><input type="checkbox" id="sEsc">If primary contact doesn’t answer, call police after</label><input id="sSec" type="number" min="5" max="120">
+  <label><input type="checkbox" id="sAuto">Offer to send my location to primary contact when I open the app</label>
+  <label><input type="checkbox" id="sShake">Panic mode: shake phone hard 4 times to trigger SOS (5 s to cancel)</label>
+  <button class="btn" id="sSave">Save settings</button></div>
+ <div class="card"><h3>Add trusted contact</h3><input id="cn" placeholder="Contact name"><input id="cp" placeholder="Phone, e.g. +91 98765 43210" inputmode="tel">
+  <button class="btn" id="cAdd">Add contact</button><div id="cErr" class="st" style="display:none"></div></div>
+ <div class="card"><h3>Contacts</h3><div id="cList"></div></div>
+</section>
+
+<section class="view" id="v-fake"><div class="card"><h3>📞 Fake call with a voice</h3>
+ <small>A simulated call on your screen only. When you answer, a voice speaks aloud on the speaker so people nearby hear someone is coming. No real call is made.</small>
+ <label>Caller name</label><input id="fn" value="Anna"><label>Caller number (optional)</label><input id="fnum" placeholder="e.g. +91 98765 43210" inputmode="tel">
+ <div class="row"><div><label>Profile</label><select id="fp"><option value="init">Name initial</option><option>👩</option><option>👨</option><option>👮</option><option>🏥</option></select></div>
+ <div><label>Voice</label><select id="fv"><option value="f">Female</option><option value="m">Deep male</option></select></div></div>
+ <label>Language</label><select id="fl"><option value="both">Tamil + English</option><option value="ta">Tamil only</option><option value="en">English only</option></select>
+ <label>Voice (advanced)</label><select id="fvx"></select><label>Ring in (seconds)</label><input id="ft" type="number" min="1" max="3600" value="10">
+ <div class="row"><button class="btn sm" id="fTest">🔊 Test voice</button><button class="btn sm" id="fStopV">■ Stop</button></div><button class="btn" id="fGo">Schedule fake call</button><div id="fSt" class="st" style="display:none"></div><div id="vSt" class="st"></div>
+ <small>Turn phone volume up. Voices come from your phone’s text-to-speech and are not a real person.</small></div></section>
+
+<section class="view" id="v-chk"><div class="card"><h3>⏱️ Safety check-in</h3><label>Expected arrival in (minutes)</label><input id="kt" type="number" min="1" max="1440" value="30">
+ <button class="btn" id="kGo">Start journey and message primary</button>
+ <div id="kSt" class="st" style="display:none"></div>
+ <div class="row"><button class="btn sm" id="kLoc" style="display:none">📍 Send location</button><button class="btn sm" id="kArr" style="display:none">✔ Arrived</button></div>
+ <div class="row"><button class="btn sm" id="kExt" style="display:none">+10 min</button><button class="btn sm" id="kCan" style="display:none">Cancel</button></div>
+ <small>Starting opens an SMS to your primary contact with your location; you press send. You’ll get a reminder every 5 minutes to send an update. This page must stay open.</small></div></section>
+
+<section class="view" id="v-log"><div class="card"><h3>Alert history</h3><div id="log"></div><button class="btn sm" id="lClr">Clear history</button></div>
+ <div class="card"><h3>Your data</h3><small>Stored only on this device.</small><br><button class="btn sm" id="wipe">Delete all my data</button></div></section>
+
+<section class="view" id="v-help">
+ <div id="medBox" class="card" style="display:none"><h3>Back from the call</h3><div class="mu">Share your location and find the nearest hospital.</div><button class="btn" id="medSms">📍 Send my location to primary contact</button><button class="btn" id="medFind">🏥 Hospitals near me</button></div>
+ <div class="card"><h3>📍 Search area</h3><input id="hArea" placeholder="Leave empty to use my location, or type e.g. T. Nagar, Chennai"><a id="mapLink" target="_blank" rel="noopener" style="display:none;color:#ff8be9;margin-top:8px"></a></div>
+ <div class="card"><h3>🏥 Medical emergency</h3><button class="btn red" id="medGo">🚑 Call ambulance 108 now</button><div class="sg" id="mapG"></div><small>Opens Google Maps with real, current results near you. Tap a place there to call it or get directions. SHEGUARD does not store hospital details.</small></div>
+ <div class="card"><h3>My preferred hospital</h3><input id="hN" placeholder="Hospital name"><input id="hP" placeholder="Phone number" inputmode="tel"><div class="row"><button class="btn sm" id="hSave">Save</button><button class="btn sm red" id="hCall">📞 Call</button></div><small>You enter this yourself, so please check the number is right.</small></div>
+ <div class="card"><h3>👩 Women’s organisations near you</h3><div class="sg" id="orgG"></div><small>Local organisations come from live Google Maps results. SHEGUARD does not list unverified ones.</small></div>
+ <div class="card"><h3>☎️ National helplines</h3><div id="nums"></div><div class="row" style="margin-top:8px"><a class="btn sm" style="text-decoration:none;text-align:center;color:var(--tx)" href="https://ncw.nic.in" target="_blank" rel="noopener">NCW website</a><a class="btn sm" style="text-decoration:none;text-align:center;color:var(--tx)" href="https://cybercrime.gov.in" target="_blank" rel="noopener">Report cyber crime</a></div><small>Please confirm these numbers are current.</small></div>
+</section>
+<section class="view" id="v-ai"><div class="card"><h3>🤖 SHEGUARD safety assistant</h3>
+ <div class="row"><button class="btn red" id="aiSos">🚨 SOS now</button><button class="btn" id="aiPol">📞 Call 112</button></div>
+ <div id="aiNo" class="st" style="display:none">AI replies need this page opened in the Claude app or claude.ai (allow it when asked). Until then you get built-in offline safety guidance.</div>
+ <div class="msgs" id="msgs"></div><div class="ch" id="chips"></div>
+ <textarea id="aiIn" rows="2" placeholder="Ask about safety, or type what’s happening…"></textarea><button class="btn" id="aiGo">Send</button>
+ <small>Guidance only. The assistant cannot call or message anyone; use the SOS and call buttons. Your messages are sent to Claude to get a reply. In danger, call 112.</small></div></section>
+<nav id="nav"><button data-v="home" class="on"><span>🛡️</span>Home</button><button data-v="help"><span>🏥</span>Help</button><button data-v="ai"><span>🤖</span>AI</button><button data-v="con"><span>👥</span>Contacts</button><button data-v="fake"><span>📞</span>Fake</button><button data-v="chk"><span>⏱️</span>Check-in</button><button data-v="log"><span>🔔</span>Log</button></nav>
+<div id="call"><div class="sb"><span id="cClk"></span><span>📶 🔋</span></div>
+<div class="who"><div class="lbl" id="cLbl">Incoming call</div><div class="av" id="cAv"></div><h2 id="cNm"></h2><div class="num" id="cNum">Mobile</div><div class="num" id="cTm"></div>
+ <div class="oc" id="cOc"><button id="cMute">🔇</button><div style="margin-top:6px">Pause voice</div></div></div>
+<div class="acts"><div><button id="cDec" style="background:#e0224a">📵</button><span id="cDecL">Decline</span></div><div id="cAnsW"><button id="cAns" style="background:#1fbf6a">📞</button><span>Answer</span></div></div>
+<div class="sim">SHEGUARD simulated call</div></div>
+<div id="shk"><h1 style="font-size:60px;color:#fff;-webkit-text-fill-color:#fff">🚨 <span id="shkN">5</span></h1><h2>Shake detected. SOS starting…</h2><button class="btn" id="shkX" style="background:#fff;color:#400">I’m OK, cancel</button></div>
+
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S={name:'',msg:'I need help. Please check my location and contact me now.',contacts:[],log:[],police:'112',esc:true,escSec:20,auto:true,shake:false,last:null};
+try{Object.assign(S,JSON.parse(localStorage.getItem('sg')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('sg',JSON.stringify(S))}catch(e){}};
+function log(t){S.log.unshift({t,at:new Date().toLocaleString()});S.log=S.log.slice(0,60);save();renderLog()}
+function renderLog(){$('#log').innerHTML=S.log.length?S.log.map(l=>`<div class="li">${esc(l.t)}<br><small>${esc(l.at)}</small></div>`).join(''):'<small>No events yet.</small>'}
+const num=p=>p.replace(/[^\d+]/g,''),primary=()=>S.contacts.find(c=>c.primary)||S.contacts[0],pol=()=>num(S.police||'112')||'112';
+const phones=()=>S.contacts.map(c=>num(c.p)).join(','),sms=(to,t)=>{const u=`sms:${to}?&body=${encodeURIComponent(t)}`,a=document.createElement('a');a.href=u;document.body.appendChild(a);a.click();a.remove();toast(`<a href="${u}" target="_blank" rel="noopener" style="color:#ff8be9;font-size:17px">💬 Tap here to open the SMS</a><br>if your message app didn’t open`)},dial=n=>{const a=document.createElement('a');a.href='tel:'+n;document.body.appendChild(a);a.click();a.remove();toast(`<a href="tel:${n}" target="_blank" rel="noopener" style="color:#ff8be9;font-size:17px">📞 Tap here to call ${n}</a><br>if your dialer didn’t open`)};
+function go(v){document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));$('#v-'+v).classList.add('on');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));scrollTo(0,0)}
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)};
+
+/* location */
+let pos=null,wid=null;
+const PERR={1:'Location is blocked. Allow it in your phone/browser settings. If this page is inside a preview window, open the link in Chrome as a full page and tap Allow.',2:'GPS unavailable. Turn on Location (GPS) and try again.',3:'Location timed out. Move near a window or outdoors and retry.'};
+const geo=(hi,to)=>new Promise((res,rej)=>navigator.geolocation.getCurrentPosition(p=>res({lat:p.coords.latitude,lon:p.coords.longitude,acc:p.coords.accuracy,at:Date.now()}),rej,{enableHighAccuracy:hi,timeout:to,maximumAge:hi?0:120000}));
+const keep=p=>{S.last=p;save();return p};
+async function getPos(){
+ if(!navigator.geolocation)throw new Error('This browser has no location support.');
+ let er;try{return keep(await geo(true,10000))}catch(e){er=e}
+ if(er.code!==1)try{return keep(await geo(false,15000))}catch(e){er=e}
+ throw new Error(PERR[er.code]||'Location failed.')}
+const link=p=>`https://maps.google.com/?q=${p.lat},${p.lon}`,ago=p=>{const m=Math.round((Date.now()-p.at)/60000);return m<1?'just now':m+' min ago'};
+function where(){const p=pos||S.last,m=($('#manLoc')&&$('#manLoc').value.trim())||'';const t=p?`${link(p)} (${p.lat.toFixed(5)}, ${p.lon.toFixed(5)}${pos?'':', last known '+ago(p)})`:'GPS unavailable';return t+(m?`\nI am near: ${m}`:'')}
+let gw=null;
+function startWatch(){if(gw!=null||!navigator.geolocation)return;try{gw=navigator.geolocation.watchPosition(p=>{pos=keep({lat:p.coords.latitude,lon:p.coords.longitude,acc:p.coords.accuracy,at:Date.now()});showLoc(pos);$('#gps').textContent='🟢 GPS live, accuracy ±'+Math.round(pos.acc)+' m'},e=>{$('#gps').textContent='🔴 '+(PERR[e.code]||'GPS error');if(e.code===1){try{navigator.geolocation.clearWatch(gw)}catch(x){}gw=null}},{enableHighAccuracy:true,maximumAge:5000,timeout:20000})}catch(e){}}
+function showLoc(p,old){$('#loc').innerHTML=`Lat ${p.lat.toFixed(5)}, Lon ${p.lon.toFixed(5)} (±${Math.round(p.acc)} m)${old?' <b>last known, '+ago(p)+'</b>':''}<br><a style="color:#ff8be9" href="${link(p)}" target="_blank" rel="noopener">Open in Google Maps</a>`}
+$('#bLoc').onclick=async()=>{startWatch();$('#loc').textContent='Locating…';try{pos=await getPos();showLoc(pos)}catch(e){$('#loc').textContent=e.message;if(S.last)showLoc(S.last,1),$('#loc').insertAdjacentHTML('afterbegin',esc(e.message)+'<br>')}};
+try{navigator.permissions.query({name:'geolocation'}).then(r=>{const u=()=>$('#perm').textContent='Permission: '+r.state;u();r.onchange=u})}catch(e){}
+async function onOpen(){startWatch();if(!S.auto||!primary())return;try{pos=await getPos();showLoc(pos);$('#banT').textContent='Location ready for '+primary().n+'.';$('#ban').style.display='block'}catch(e){$('#loc').textContent=e.message}}
+$('#banGo').onclick=()=>{log('Location SMS to primary opened');$('#ban').style.display='none';sms(num(primary().p),`${S.name||'A SHEGUARD user'} opened SHEGUARD. My location: ${where()}`)};
+
+/* sirens */
+const SIR={police:{n:'🚓 Police',f:t=>t%10<6?800+450*Math.sin(2*Math.PI*t/4):900+500*Math.sin(2*Math.PI*t/.6)},hilo:{n:'🚨 Hi-lo',f:t=>Math.floor(t/.45)%2?850:650},wail:{n:'📢 Wail',f:t=>800+450*Math.sin(2*Math.PI*t/4)},yelp:{n:'⚡ Yelp',f:t=>900+500*Math.sin(2*Math.PI*t/.6)},ambulance:{n:'🚑 Ambulance',f:t=>Math.floor(t/.6)%2?960:770},airraid:{n:'🔊 Air-raid',f:t=>500+700*(.5-.5*Math.cos(2*Math.PI*t/9))},whoop:{n:'🌀 Whoop',f:t=>600+900*((t%1.2)/1.2)},horn:{n:'📯 Horn',f:t=>t%1<.6?420:0,sq:1},alarm:{n:'⏰ Alarm',f:t=>t%.5<.25?2200:0,sq:1}};
+$('#sirG').innerHTML=Object.keys(SIR).map(k=>`<button class="btn" data-k="${k}">${SIR[k].n}</button>`).join('');
+let ac,osc,gain,tm,stopT,cur='';
+function stopSiren(){clearInterval(tm);clearTimeout(stopT);try{osc&&osc.stop()}catch(e){}osc=null;cur='';document.querySelectorAll('#sirG .btn').forEach(b=>b.classList.remove('on'))}
+function startSiren(k){stopSiren();try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){alert('Audio is not available on this device.');return}
+ const P=SIR[k];osc=ac.createOscillator();osc.type=P.sq?'square':'sawtooth';gain=ac.createGain();gain.gain.value=0;osc.connect(gain);gain.connect(ac.destination);osc.start();cur=k;let t=0;
+ tm=setInterval(()=>{t+=.04;const f=P.f(t);if(f>0){osc.frequency.setTargetAtTime(f,ac.currentTime,.015);gain.gain.value=+$('#vol').value}else gain.gain.value=0},40);
+ if(!$('#rep').checked)stopT=setTimeout(stopSiren,15000);
+ document.querySelector(`#sirG [data-k="${k}"]`).classList.add('on');log('Sound alert: '+P.n)}
+$('#sirG').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.dataset.k===cur?stopSiren():startSiren(b.dataset.k)};
+$('#sirOff').onclick=()=>{stopSiren();log('Sound alert stopped')};
+
+/* SOS + escalation */
+let sosOn=false,armed=false,escAt=0,escTick;
+const st=t=>{$('#sosSt').insertAdjacentHTML('beforeend',`<div class="st">${t}</div>`)};
+const body=()=>`${S.name||'A SHEGUARD user'}: ${S.msg}\nLocation: ${where()}\nTime: ${new Date().toLocaleString()}`;
+function callPolice(why){log(`Calling police ${pol()}: ${why}`);st(`Dialling ${esc(pol())}…`);dial(pol())}
+function escStop(){clearInterval(escTick);escAt=0;$('#esc').style.display='none'}
+function escRender(){if(!escAt)return;const l=Math.ceil((escAt-Date.now())/1000);if(l>0)$('#escT').textContent=l;else{escStop();callPolice('primary contact did not answer')}}
+function escStart(){if(!S.esc||!sosOn)return;escAt=Date.now()+(S.escSec||20)*1000;$('#esc').style.display='block';clearInterval(escTick);escTick=setInterval(escRender,500);escRender()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(armed){armed=false;escStart()}else escRender()});
+async function startSOS(why){
+ if(sosOn)return;sosOn=true;startWatch();$('#sosPanel').style.display='block';$('#sosSt').innerHTML='';log('SOS activated: '+why);
+ getPos().then(p=>{pos=p;showLoc(p);st('Location found, link ready.')}).catch(e=>st(esc(e.message)+(S.last?' Using last known location.':'')));
+ const c=primary();
+ if(c){st(`Calling ${esc(c.n)}…`);armed=true;dial(num(c.p))}else st('No contacts saved. Use “Call police now”.');
+ if(!c)$('#esc').style.display='none';
+ $('#sosPanel').scrollIntoView({behavior:'smooth'})}
+$('#sos').onclick=()=>startSOS('SOS button');
+$('#qPol').onclick=()=>{log('Quick call: police '+pol());dial(pol())};
+$('#qPri').onclick=()=>{const c=primary();if(!c)return alert('Add a primary contact first.');log('Quick call: '+c.n);dial(num(c.p))};
+$('#escOk').onclick=()=>{escStop();log('Primary contact answered; police escalation stopped')};
+$('#escNow').onclick=()=>{escStop();callPolice('user chose to call police')};
+const waNum=p=>{let d=p.replace(/\D/g,'');if(d.length===11&&d[0]==='0')d=d.slice(1);return d.length===10?'91'+d:d};
+async function ready(){if(!pos){try{pos=await Promise.race([getPos(),new Promise((_,r)=>setTimeout(r,7000))])}catch(e){}}}
+function openLink(u,label){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();toast(`If it didn’t open: <a href="${u}" target="_blank" rel="noopener" style="color:#ff8be9;font-weight:700">${label}</a>`)}
+async function copyTxt(t){try{await navigator.clipboard.writeText(t);return true}catch(e){prompt('Copy this message:',t);return false}}
+$('#bSms').onclick=async()=>{if(!S.contacts.length)return st('Add a contact first.');await ready();log('SOS SMS opened (send status unknown)');sms(phones(),body())};
+$('#bWa').onclick=async()=>{const c=primary();if(!c)return st('Add a primary contact first.');await ready();log('SOS WhatsApp opened for '+c.n+' (send status unknown)');openLink(`https://wa.me/${waNum(c.p)}?text=${encodeURIComponent(body())}`,'🟢 tap here to open WhatsApp')};
+$('#bShare').onclick=async()=>{await ready();if(navigator.share){try{await navigator.share({title:'SHEGUARD SOS',text:body()});log('SOS shared');return}catch(e){if(e&&e.name==='AbortError')return}}st(await copyTxt(body())?'Message copied. Paste it into any app.':'Copy the message shown and paste it into any app.')};
+$('#bCopy').onclick=async()=>{await ready();st(await copyTxt(body())?'Message with location copied.':'Copy the message shown.')};
+$('#live').onchange=e=>{if(wid!=null){navigator.geolocation.clearWatch(wid);wid=null}
+ if(e.target.checked&&sosOn&&navigator.geolocation){wid=navigator.geolocation.watchPosition(p=>{pos=keep({lat:p.coords.latitude,lon:p.coords.longitude,acc:p.coords.accuracy,at:Date.now()});showLoc(pos)},()=>st('Live update failed.'),{enableHighAccuracy:true});st('Live updates on. Use the SMS button to send your newest link.');log('Live location consent given')}};
+$('#bCancel').onclick=()=>{if(!confirm('Cancel the active SOS alert? Contacts are not told automatically.'))return;sosOn=false;armed=false;escStop();if(wid!=null)navigator.geolocation.clearWatch(wid);wid=null;$('#live').checked=false;$('#sosPanel').style.display='none';stopSiren();log('SOS cancelled by user')};
+
+/* shake panic */
+let jolts=0,lastJ=0;
+function onMotion(e){const a=e.accelerationIncludingGravity;if(!a)return;const m=Math.hypot(a.x||0,a.y||0,a.z||0);if(Math.abs(m-9.8)<20)return;const n=Date.now();if(n-lastJ<250)return;jolts=n-lastJ<2000?jolts+1:1;lastJ=n;if(jolts>=4){jolts=0;shakeGo()}}
+function shakeGo(){if(sosOn||$('#shk').style.display==='block')return;$('#shk').style.display='block';let n=5;$('#shkN').textContent=n;navigator.vibrate&&navigator.vibrate(400);
+ const iv=setInterval(()=>{n--;$('#shkN').textContent=n;if(n<=0){clearInterval(iv);$('#shk').style.display='none';startSOS('shake detected')}},1000);$('#shkX').onclick=()=>{clearInterval(iv);$('#shk').style.display='none'}}
+function applyShake(){window.removeEventListener('devicemotion',onMotion);if(S.shake)window.addEventListener('devicemotion',onMotion)}
+
+/* profile, settings, contacts */
+$('#pn').value=S.name;$('#pm').value=S.msg;$('#pl').value=S.police;$('#sEsc').checked=S.esc;$('#sSec').value=S.escSec;$('#sAuto').checked=S.auto;$('#sShake').checked=S.shake;
+$('#pSave').onclick=()=>{S.name=$('#pn').value.trim();S.msg=$('#pm').value.trim()||S.msg;save();log('Profile saved');alert('Profile saved on this device.')};
+$('#sSave').onclick=async()=>{S.police=num($('#pl').value)||'112';S.esc=$('#sEsc').checked;S.escSec=Math.min(120,Math.max(5,+$('#sSec').value||20));S.auto=$('#sAuto').checked;S.shake=$('#sShake').checked;
+ if(S.shake&&window.DeviceMotionEvent&&DeviceMotionEvent.requestPermission){try{if(await DeviceMotionEvent.requestPermission()!=='granted'){S.shake=false;$('#sShake').checked=false}}catch(e){S.shake=false}}
+ save();applyShake();log('Settings saved');alert('Settings saved.')};
+function renderC(){$('#cList').innerHTML=S.contacts.length?S.contacts.map((c,i)=>`<div class="li"><b>${esc(c.n)}</b> ${c.primary?'⭐ primary':''}<br><small>${esc(c.p)}</small><div class="row"><button class="btn sm" data-a="pri" data-i="${i}">Make primary</button><button class="btn sm" data-a="edit" data-i="${i}">Edit</button><button class="btn sm" data-a="del" data-i="${i}">Delete</button></div></div>`).join(''):'<small>No contacts yet.</small>'}
+const okP=p=>/^\+?[\d\s\-()]{7,16}$/.test(p);
+$('#cAdd').onclick=()=>{const n=$('#cn').value.trim(),p=$('#cp').value.trim(),er=$('#cErr');er.style.display='block';
+ if(n.length<2)return er.textContent='Enter a name.';if(!okP(p))return er.textContent='Enter a valid phone number.';
+ S.contacts.push({n,p,primary:!S.contacts.length});save();er.style.display='none';$('#cn').value=$('#cp').value='';renderC();log('Contact added: '+n)};
+$('#cList').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,c=S.contacts[i];
+ if(b.dataset.a==='del'&&confirm('Delete '+c.n+'?')){S.contacts.splice(i,1);if(S.contacts.length&&!S.contacts.some(x=>x.primary))S.contacts[0].primary=true}
+ if(b.dataset.a==='pri')S.contacts.forEach((x,j)=>x.primary=j===i);
+ if(b.dataset.a==='edit'){const n=prompt('Name',c.n),p=n&&prompt('Phone',c.p);if(n&&p&&okP(p)){c.n=n.trim();c.p=p.trim()}}
+ save();renderC()};
+
+/* fake call with Tamil + English voice */
+const L={ta:['ஹலோ… ஹான், சொல்லு.','ஓ… இப்போ எங்க இருக்க? ம்ம்.','சரி சரி, பயப்படாத. நான் பக்கத்துலதான் இருக்கேன்.','உன் லொகேஷன் எனக்கு வந்துருச்சு. நான் பாத்துட்டே இருக்கேன். ரெண்டு நிமிஷத்துல வந்துடுவேன்.','கூட்டமா இருக்கற இடத்துலயே நில்லு. தனியா எங்கயும் போகாத.','யாராவது தொந்தரவு பண்ணா சொல்லு. உடனே போலீஸுக்கு போன் பண்றேன்.','நான் லைன்லயே இருக்கேன். கட் பண்ணாத, சரியா?'],
+ tg:['Hello... haan, sollu.','Oh... ippo enga irukka? Mm.','Sari sari, bayapadaatha. Naan pakkathulathaan irukken.','Un location enakku vandhuruchu. Naan paathuttey irukken. Rendu nimishathula vandhuduven.','Koottama irukkura idathulaye nillu. Thaniya engayum pogaatha.','Yaaravathu thondharavu pannaa sollu. Udane police-ku phone panren.','Naan line-laye irukken. Cut pannaatha, sariya?'],
+ en:['Hello? Yeah, tell me.','Oh... where are you right now? Hmm.','Okay okay, do not be scared. I am right nearby.','I got your location. I am watching it. I will be there in two minutes.','Stay where there are people. Do not go anywhere alone.','If anyone troubles you, tell me. I will call the police right now.','I am on the line. Do not cut the call, okay?']};
+const tamV=()=>{try{const o=voices().find(x=>x.name===$('#fvx').value),h=x=>x.lang.toLowerCase().replace('_','-').startsWith('ta');return o?h(o):voices().some(h)}catch(e){return false}};
+let fT,rT,cTimer,cs=0,spk=false,si=0;
+const voices=()=>speechSynthesis.getVoices();
+function vCheck(){try{const v=voices(),ta=v.some(x=>x.lang.toLowerCase().startsWith('ta'));$('#vSt').textContent=ta?'✅ Tamil voice found on this phone.':'⚠️ No Tamil voice found. Install Tamil in Settings → Languages → Text-to-speech (Google). English will still work.'}catch(e){$('#vSt').textContent='Speech is not supported on this browser.'}}
+try{speechSynthesis.onvoiceschanged=vCheck;vCheck()}catch(e){}
+let taBad=false,muted=false,clkT;
+const BOTH=['ta','ta','en','ta','en','ta','ta'];
+function speakLoop(){if(!spk)return;if(muted){setTimeout(speakLoop,700);return}
+ const m=$('#fl').value,n=si<7?si:2+((si-7)%5),lg=m==='both'?BOTH[n]:m,nt=lg==='ta'&&(taBad||!tamV());si++;
+ const u=new SpeechSynthesisUtterance(lg==='en'?L.en[n]:nt?L.tg[n]:L.ta[n]);u.lang=lg==='ta'&&!nt?'ta-IN':'en-IN';
+ let v=lg==='ta'&&!nt?voices().find(x=>x.name===$('#fvx').value):null;if(!v)v=voices().find(x=>x.lang.replace('_','-').toLowerCase().startsWith(lg==='ta'&&!nt?'ta':'en'));if(v){u.voice=v;u.lang=v.lang}
+ u.volume=1;u.rate=.9+Math.random()*.12;u.pitch=($('#fv').value==='m'?.55:1.1)+(Math.random()-.5)*.14;
+ let st=false,fin=false,w;
+ const end=ok=>{if(fin)return;fin=true;clearTimeout(w);if(!ok&&lg==='ta'&&!nt){taBad=true;$('#vSt').textContent='⚠️ Tamil voice did not play on this phone, so Tamil is now spoken in English letters. Install Tamil voice data for real Tamil.';si--}
+  setTimeout(speakLoop,ok?1800+Math.random()*2600:300)};
+ u.onstart=()=>{st=true};u.onend=()=>end(true);u.onerror=()=>end(false);
+ w=setTimeout(()=>{if(!st){try{speechSynthesis.cancel()}catch(e){}end(false)}},3500);
+ try{speechSynthesis.resume();speechSynthesis.speak(u)}catch(e){end(false)}}
+function ring(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();const nt=[784,988,1175,988,784,988,1175,1568];
+ const tone=f=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.35,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.32);o.connect(g);g.connect(ac.destination);o.start();o.stop(t+.35)};
+ const cyc=()=>{nt.forEach((f,i)=>setTimeout(()=>tone(f),i*230));navigator.vibrate&&navigator.vibrate([600,200,600])};cyc();rT=setInterval(cyc,3200)}catch(e){}}
+function endRing(){clearInterval(rT);try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}}
+function endCall(){endRing();spk=false;muted=false;try{speechSynthesis.cancel()}catch(e){}clearInterval(cTimer);clearInterval(clkT);$('#call').style.display='none';$('#call').classList.remove('in');$('#cAnsW').style.display='';$('#cOc').style.display='none';$('#cDecL').textContent='Decline';$('#cMute').style.background='';$('#fSt').textContent='Call ended.'}
+$('#fGo').onclick=()=>{const s=Math.max(1,+$('#ft').value||10),n=$('#fn').value.trim()||'Unknown';clearTimeout(fT);$('#fSt').style.display='block';$('#fSt').textContent=`Simulated call from ${n} in ${s}s. Keep this page open.`;
+ fT=setTimeout(()=>{$('#cNm').textContent=n;const pv=$('#fp').value;$('#cAv').textContent=pv==='init'?n[0].toUpperCase():pv;$('#cNum').textContent=$('#fnum').value.trim()||'Mobile';$('#cLbl').textContent='Incoming call';$('#cTm').textContent='';const ck=()=>{$('#cClk').textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})};ck();clkT=setInterval(ck,20000);$('#call').style.display='block';ring();log('Fake call shown: '+n)},s*1000)};
+$('#cDec').onclick=endCall;
+$('#cAns').onclick=()=>{endRing();$('#cAnsW').style.display='none';$('#call').classList.add('in');$('#cLbl').textContent='';$('#cNum').textContent='';$('#cOc').style.display='block';$('#cDecL').textContent='End';cs=0;si=0;muted=false;spk=true;try{speechSynthesis.cancel()}catch(e){}setTimeout(speakLoop,900);
+ $('#cTm').textContent='00:00';cTimer=setInterval(()=>{cs++;$('#cTm').textContent=String(Math.floor(cs/60)).padStart(2,'0')+':'+String(cs%60).padStart(2,'0')},1000)};
+$('#cMute').onclick=()=>{muted=!muted;try{speechSynthesis.cancel()}catch(e){}$('#cMute').style.background=muted?'#fff':'';$('#cMute').style.color=muted?'#000':''};
+
+/* check-in */
+let kEnd=0,kTick,kPing=0;
+const kui=on=>{['#kArr','#kExt','#kCan','#kLoc'].forEach(s=>$(s).style.display=on?'':'none');$('#kSt').style.display=on?'block':'none'};
+const hm=t=>new Date(t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+function kRender(){const left=kEnd-Date.now();
+ if(left>0){$('#kSt').textContent=`Check in by ${hm(kEnd)} (${Math.floor(left/60000)} min ${Math.floor(left%60000/1000)} s left)`;
+  if(Date.now()-kPing>300000){kPing=Date.now();navigator.vibrate&&navigator.vibrate(300);try{if(Notification.permission==='granted')new Notification('SHEGUARD: send a location update')}catch(e){}$('#kSt').insertAdjacentHTML('beforeend','<br>⏰ Time to send an update.')}}
+ else{clearInterval(kTick);$('#kSt').innerHTML='⚠️ Check-in overdue. <button class="btn sm" id="kSms">Alert contacts</button> <button class="btn sm red" id="kSos">Start SOS</button>';log('Check-in overdue');navigator.vibrate&&navigator.vibrate([800,300,800]);try{if(Notification.permission==='granted')new Notification('SHEGUARD: check-in overdue')}catch(e){}
+  $('#kSms').onclick=async()=>{try{pos=await getPos()}catch(e){}sms(phones(),`${S.name||'A SHEGUARD user'} has not confirmed arrival. Location: ${where()}`)};$('#kSos').onclick=()=>startSOS('check-in overdue')}}
+function kRun(){clearInterval(kTick);kRender();kTick=setInterval(kRender,1000)}
+$('#kGo').onclick=async()=>{const m=+$('#kt').value;if(!(m>0))return;try{Notification.permission==='default'&&Notification.requestPermission()}catch(e){}
+ kEnd=Date.now()+m*60000;kPing=Date.now();kui(true);kRun();log('Journey started, due in '+m+' min');
+ try{pos=await getPos();showLoc(pos)}catch(e){$('#kSt').insertAdjacentHTML('beforeend','<br>'+esc(e.message))}
+ const c=primary();if(c)sms(num(c.p),`${S.name||'A SHEGUARD user'} started a journey, expected arrival ${hm(kEnd)}. Location: ${where()}`);else $('#kSt').insertAdjacentHTML('beforeend','<br>Add a primary contact to share your journey.')};
+$('#kLoc').onclick=async()=>{try{pos=await getPos()}catch(e){}const c=primary();if(!c)return alert('Add a primary contact first.');log('Location update SMS opened');sms(num(c.p),`${S.name||'A SHEGUARD user'} location update: ${where()}`)};
+$('#kArr').onclick=()=>{clearInterval(kTick);kui(false);log('Arrival confirmed');const c=primary();if(c&&confirm('Tell '+c.n+' you arrived safely?'))sms(num(c.p),`${S.name||'A SHEGUARD user'} has arrived safely.`)};
+$('#kExt').onclick=()=>{kEnd=Math.max(kEnd,Date.now())+10*60000;kRun();log('Journey extended 10 min')};
+$('#kCan').onclick=()=>{clearInterval(kTick);kui(false);log('Journey cancelled')};
+
+$('#lClr').onclick=()=>{S.log=[];save();renderLog()};
+$('#wipe').onclick=()=>{if(confirm('Delete all saved data on this device?')){try{localStorage.removeItem('sg')}catch(e){}S.contacts=[];S.log=[];S.name='';S.last=null;$('#pn').value='';renderC();renderLog()}};
+/* help: hospitals, organisations, helplines */
+const MQ=[['🏥 Hospitals','hospital emergency'],['🚑 Ambulance','ambulance service'],['💊 24h pharmacy','24 hours pharmacy'],['🚓 Police station','police station']];
+const OQ=[['🏠 One Stop Centre','One Stop Centre for women'],['👮 Women help desk','women police help desk'],['🤝 Women’s NGOs','women support organisation NGO'],['🧠 Counselling','women counselling centre']];
+const NUMS=[['112','Emergency: police, fire, ambulance'],['100','Police'],['108','Ambulance'],['181','Women Helpline'],['1091','Women in distress (police)'],['1930','Cyber crime'],['1098','CHILDLINE'],['7827170170','NCW helpline']];
+const qb=a=>a.map(q=>`<button class="btn" data-q="${esc(q[1])}">${q[0]}</button>`).join('');
+$('#mapG').innerHTML=qb(MQ);$('#orgG').innerHTML=qb(OQ);
+$('#nums').innerHTML=NUMS.map(n=>`<div class="nr"><span><b>${n[0]}</b><br><small>${n[1]}</small></span><button class="btn sm" data-n="${n[0]}">📞 Call</button></div>`).join('');
+function mapsOpen(q){const area=$('#hArea').value.trim(),p=pos||S.last,e=encodeURIComponent;
+ let u=area?`https://www.google.com/maps/search/${e(q+' near '+area)}`:p?`https://www.google.com/maps/search/${e(q)}/@${p.lat},${p.lon},14z`:`https://www.google.com/maps/search/${e(q+' near me')}`;
+ log('Opened Google Maps: '+q);const a=$('#mapLink');a.href=u;a.textContent='🗺️ Tap here if Maps didn’t open: '+q;a.style.display='block';window.open(u,'_blank','noopener');if(!area)getPos().then(x=>{pos=x}).catch(()=>{})}
+$('#v-help').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.q)mapsOpen(b.dataset.q);if(b.dataset.n){log('Calling '+b.dataset.n);dial(b.dataset.n)}};
+let medPend=false;
+function medGo(){log('Medical emergency: calling 108');medPend=true;getPos().then(p=>{pos=p;showLoc(p)}).catch(()=>{});dial('108')}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&medPend){medPend=false;go('help');$('#medBox').style.display='block'}});
+$('#medGo').onclick=medGo;$('#qAmb').onclick=medGo;
+$('#qHos').onclick=()=>{go('help');mapsOpen('hospital emergency')};
+$('#medFind').onclick=()=>mapsOpen('hospital emergency');
+$('#medSms').onclick=()=>{const c=primary();if(!c)return alert('Add a primary contact first.');log('Medical emergency SMS opened');sms(num(c.p),`${S.name||'A SHEGUARD user'} has a medical emergency and called an ambulance. Location: ${where()}`)};
+if(S.hosp){$('#hN').value=S.hosp.n;$('#hP').value=S.hosp.p}
+$('#hSave').onclick=()=>{const n=$('#hN').value.trim(),p=$('#hP').value.trim();if(!n||!okP(p))return alert('Enter the hospital name and a valid phone number.');S.hosp={n,p};save();log('Preferred hospital saved: '+n);alert('Saved.')};
+$('#hCall').onclick=()=>{if(!S.hosp)return alert('Save a hospital first.');log('Calling hospital '+S.hosp.n);dial(num(S.hosp.p))};
+
+/* AI assistant (asks Claude through the page runtime) */
+let smp=null,hist=[],busy=false;
+(async()=>{try{smp=await claude.use('sample')}catch(e){}if(!smp)$('#aiNo').style.display='block'})();
+const SYS=`You are SHEGUARD’s safety assistant for women, used mostly in India (Tamil Nadu). Reply in the user’s language (Tamil, English or Tanglish). Be calm and brief (under 120 words) with short practical steps. If the user may be in immediate danger, FIRST tell them to press the SOS button in the app or call 112 (police 100, women helpline 181 or 1091, ambulance 108). You cannot call, message or locate anyone. Never say or imply that you contacted police, an ambulance, the user’s contacts or anyone else; only the app’s SOS, Call and SMS buttons do that, and the user must press them. Never invent places, phone numbers or addresses; for nearby hospitals, police and women’s organisations point to the Help tab. Never blame the user. Do not give legal verdicts; suggest reporting to police, the NCW helpline or a lawyer.`;
+function localAnswer(t){const s=t.toLowerCase(),has=(...w)=>w.some(x=>s.includes(x));
+ const E='\n\n🚨 In danger now: press SOS or call 112.\nஆபத்தில் இருந்தால் SOS அழுத்துங்கள் அல்லது 112 அழைக்கவும்.';
+ if(has('follow','stalk','பின்தொடர்'))return 'If you think you are being followed:\n1. Walk to a busy, well-lit place (shop, petrol bunk, hospital, police station).\n2. Call someone and stay on the line. Don’t go straight home.\n3. Use the Sound alert or Fake call to draw attention.\n4. Note what the person looks like and what they drive.'+E;
+ if(has('harass','molest','grope','tease','touch me','abus'))return 'If someone is harassing you:\n1. Move to a crowded place and say loudly “Leave me alone”.\n2. Use the Sound alert.\n3. Ask people nearby for help and note the time, place and description.\n4. Report it: Women Helpline 181, or police 112. See the Help tab for numbers.'+E;
+ if(has('cab','taxi','auto','ola','uber','driver','ride'))return 'In a cab or auto:\n1. Share your trip: start a Check-in so your primary contact gets your location.\n2. Note the number plate and keep your phone charged.\n3. If the route changes or you feel unsafe, ask to stop at a busy, lit place and get out.\n4. Use Fake call if you want to show someone is tracking you.'+E;
+ if(has('online','photo','morph','cyber','insta','whatsapp','blackmail','message'))return 'For online harassment or blackmail:\n1. Don’t delete anything. Take screenshots with dates and profile links.\n2. Block the person and tighten privacy settings.\n3. Report at cybercrime.gov.in or call 1930. You can also call Women Helpline 181.\n4. Tell someone you trust. It is not your fault.'+E;
+ if(has('hurt','injur','bleed','accident','medical','unconscious','faint'))return 'For a medical emergency: call ambulance 108 now (Help tab → Call ambulance 108), stay with the person, and send your location to a contact. The Help tab can open Google Maps for the nearest hospitals.'+E;
+ return 'I’m the offline guide. I can help with: being followed, harassment, cab safety, online abuse, or medical emergencies. Tell me which. The Help tab has hospitals, women’s organisations and helplines, and Contacts lets you set your primary contact.'+E}
+function toast(t){let d=$('#toast');if(!d){d=document.createElement('div');d.id='toast';d.style.cssText='position:fixed;left:50%;bottom:96px;transform:translateX(-50%);max-width:90%;background:#2a0a55;border:1px solid #ff2bd6;color:#fff;padding:10px 14px;border-radius:14px;z-index:20;font-size:13px;text-align:center';document.body.appendChild(d)}d.innerHTML=t;d.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>d.style.display='none',12000)}
+function addMsg(r,t){const d=document.createElement('div');d.className='m '+r;d.textContent=t;const m=$('#msgs');m.appendChild(d);m.scrollTop=m.scrollHeight;return d}
+async function ask(t){t=t.trim();if(busy||!t)return;
+ busy=true;addMsg('u',t);hist.push({r:'u',t});$('#aiIn').value='';const out=addMsg('a','Thinking…');if(!smp){out.textContent=localAnswer(t);hist.push({r:'a',t:out.textContent});busy=false;return}
+ const pr=SYS+'\n\nConversation:\n'+hist.slice(-10).map(m=>(m.r==='u'?'User: ':'Assistant: ')+m.t).join('\n')+'\nAssistant:';
+ try{const r=await smp(pr,{cache:false,onText:({text})=>{out.textContent=text}});out.textContent=r.text;hist.push({r:'a',t:r.text})}
+ catch(e){out.textContent=e&&e.code==='not_granted'?'Permission is needed. Allow the assistant when asked, then try again.':e&&e.code==='rate_limited'?'Too many requests. Wait a moment and try again.':'The assistant could not answer. If you are in danger, press SOS or call 112.'}
+ busy=false;$('#msgs').scrollTop=$('#msgs').scrollHeight}
+$('#chips').innerHTML=['I feel like I’m being followed','Someone is harassing me','I feel unsafe in a cab','What can SHEGUARD do?'].map(t=>`<button>${t}</button>`).join('');
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(b)ask(b.textContent)};
+$('#aiGo').onclick=()=>ask($('#aiIn').value);
+$('#aiSos').onclick=()=>{go('home');startSOS('SOS from assistant')};
+$('#aiPol').onclick=()=>{log('Quick call: 112');dial('112')};
+addMsg('a','Hi, I’m the SHEGUARD assistant. Tell me what’s happening or ask a safety question. If you are in danger right now, press SOS or call 112.');
+
+function vCheck(){try{const v=voices(),sel=$('#fvx'),cur=sel.value;sel.innerHTML='<option value="">Auto (best available)</option>'+v.map(x=>`<option value="${esc(x.name)}">${esc(x.name)} (${esc(x.lang)})</option>`).join('');sel.value=cur;
+ const ta=v.some(x=>x.lang.toLowerCase().replace('_','-').startsWith('ta'));
+ $('#vSt').textContent=!v.length?'⚠️ No voices loaded yet. Tap “Test voice” once.':ta?'✅ Tamil voice found. Tamil lines will be spoken in Tamil.':'⚠️ No Tamil voice on this phone, so Tamil lines are spoken in English letters (Tanglish) to stay audible. For real Tamil: Settings → Languages → Text-to-speech → Google → install Tamil voice data, then reopen this page.'}catch(e){$('#vSt').textContent='Speech is not supported in this browser.'}}
+try{speechSynthesis.onvoiceschanged=vCheck;vCheck()}catch(e){}
+$('#fTest').onclick=()=>{try{speechSynthesis.cancel()}catch(e){}taBad=false;spk=true;si=0;setTimeout(speakLoop,300);vCheck();setTimeout(()=>{spk=false},9000)};
+$('#fStopV').onclick=()=>{spk=false;try{speechSynthesis.cancel()}catch(e){}};
+renderC();renderLog();applyShake();setTimeout(onOpen,600);
+</script></body></html>
